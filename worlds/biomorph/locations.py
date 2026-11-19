@@ -113,22 +113,32 @@ def create_regions_function(world):
 	create_events(world)
 		
 monster_locations = \
-	{"Opening": {"Toroth": [1]},
-	"Core's Lab Revisit": {"Toroth": [2, 3]},
-	"Mezzo Skyway": {"Fubirang": [1, 2, 3, 4, 5, 8, 9, 10, 11, 12],
+	{"Opening":
+		{"Toroth": [1]},
+	"Core's Lab Revisit":
+		{"Toroth": [2, 3]},
+	"Mezzo Skyway":
+		{"Fubirang": [1, 2, 3, 4, 5, 8, 9, 10, 11, 12],
 		"Scarbyttle": [1, 2, 3, 4, 5, 8, 9, 12, 13, 14, 15, 16]},
-	"Mezzo Skyway Lower Right": {"Scarbyttle": [10, 11]},
-	"Dunes of Time (entrance 1)": {"Klerek": [1],
+	"Mezzo Skyway Lower Right":
+		{"Scarbyttle": [10, 11]},
+	"Dunes of Time (entrance 1)":
+		{"Klerek": [1],
 		"Sorios": [1]},
-	"Dunes of Time (entrance 2)": {"Toroth": [4]},
-	"Dunes of Time (main area)": {"Toroth": [5, 6],
+	"Dunes of Time (entrance 2)":
+		{"Toroth": [4]},
+	"Dunes of Time (main area)":
+		{"Toroth": [5, 6],
 		"Sorios": [2, 3, 4]},
-	"Dunes of Time (above gate)": {"Toroth": [7],
+	"Dunes of Time (above gate)":
+		{"Toroth": [7],
 		"Klerek": [2, 3]},
-	"Dunes of Time (past Ferrox Nook)": {"Toroth": [8, 9, 10, 12, 13, 14],
+	"Dunes of Time (past Ferrox Nook)":
+		{"Toroth": [8, 9, 10, 12, 13, 14],
 		"Klerek": [4, 5, 6, 7, 8, 9],
 		"Sorios": [5, 6, 7, 8]},
-	"Dunes of Time (past Miratos)": {"Toroth": [11],
+	"Dunes of Time (past Miratos)":
+		{"Toroth": [11],
 		"Klerek": [10]}}
 	
 def create_events(world):
