@@ -1,5 +1,5 @@
-from worlds.AutoWorld import World
-from BaseClasses import Item, Location, Region, ItemClassification
+from worlds.AutoWorld import World, WebWorld
+from BaseClasses import Item, Location, Region, ItemClassification, Tutorial
 from .locations import location_name_to_id as lnid, create_regions_function, BiomorphLocation, \
 	location_groups
 from .items import item_name_to_id as inid, create_items_function, starting_weapons, \
@@ -7,12 +7,25 @@ from .items import item_name_to_id as inid, create_items_function, starting_weap
 from .logic import connect_regions, location_logic
 from .options import BiomorphOptions
 
+class BiomorphWebWorld(WebWorld):
+	game = "BIOMORPH"
+	theme = "ocean"
+	setup_en = Tutorial(
+		"Setup Links",
+		"Links to instructions and downloads and instructions for setting up the Biomorph randomizer.",
+		"English",
+		"setup_en.md",
+		"links/en",
+		["BeanOnARibcage"]
+	)
+	tutorials = [setup_en]
+
 class BiomorphWorld(World):
-	"""Biomorph is a Metroidvania where you can turn into the enemies you defeat."""
+	"""BIOMORPH is a Metroidvania where you can turn into the enemies you defeat."""
 	
-	game = "Biomorph"
+	game = "BIOMORPH"
 	
-	#web is for later
+	web = BiomorphWebWorld()
 	
 	options_dataclass = BiomorphOptions
 	options: BiomorphOptions
@@ -37,6 +50,7 @@ class BiomorphWorld(World):
 	
 	def create_regions(self):
 		create_regions_function(self)
+		place_starting_weapon(self)
 		
 	def set_rules(self):
 		connect_regions(self)
@@ -45,16 +59,13 @@ class BiomorphWorld(World):
 	def create_items(self):
 		create_items_function(self)
 		
-	def pre_fill(self):
-		place_starting_weapon(self)
-		
 	def fill_slot_data(self):
 		id = self.item_name_to_id[self.starting_weapon]
 		shop_option = self.options.reduce_shop_prices.value
 		return {"starting_weapon": id, "reduce_shop_prices": shop_option}
 		
 	def create_item(self, name):
-		return BiomorphItem(name, get_classification(name), item_name_to_id[name], self.player)
+		return BiomorphItem(name, get_classification(name), self.item_name_to_id[name], self.player)
 		
 	def get_filler_item_name(self):
 		return "Laurentium"
