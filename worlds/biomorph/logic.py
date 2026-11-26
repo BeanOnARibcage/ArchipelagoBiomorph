@@ -55,8 +55,21 @@ def connect_regions(world):
 	
 	dunes_ferrox.connect(dunes_main, "Up Into Dunes Main Room")
 	
+	athenaeum = world.get_region("Athenaeum Entrance")
+	dunes_above.connect(athenaeum, "Athenaeum Front Door", rb.Has("Generator", 3))
+	
+	athenaeum_jumps = world.get_region("Athenaeum Post-Capsule")
+	athenaeum.connect(athenaeum_jumps, "Wall Jumps in the Athenaeum", wall_jump)
+	
+	athenaeum_passcode = world.get_region("Athenaeum Passcode Room")
+	athenaeum_jumps.connect(athenaeum_passcode, "Passcode Door",
+		rb.HasAny("Skrasos Biomorph", "Roltys Biomorph"))
+	
+	athenaeum_boss = world.get_region("Athenaeum Post-Roltaon")
+	athenaeum_jumps.connect(athenaeum_boss, "Defeat Roltaon", arena_logic)
+	
 	goal = world.get_region("Goal Region")
-	dunes_above.connect(goal, "Athenaeum Door", rb.Has("Generator", 3))
+	athenaeum_boss.connect(goal, "Activate Map")
 	
 	biomorphs = world.get_region("Biomorph Unlocks")
 	opening.connect(biomorphs, "Defeat First Toroth")
@@ -127,11 +140,15 @@ def location_logic(world):
 	salm_dunes = world.get_location("Dunes: Salm Kertar (return the ring)")
 	world.set_rule(salm_dunes, rb.Has("Trading Guild Ring"))
 	
+	dunes_pool = world.get_location("Dunes: Hidden Pool")
+	world.set_rule(dunes_pool, rb.Has("Roltys Biomorph"))
+	
 	sorios_scargato = world.get_location("Dunes: Scargato Before Salm")
 	world.set_rule(sorios_scargato, rb.Has("Sorios Biomorph"))
 	
 	salm_spikes = world.get_location("Dunes: Across Spikes Above Salm")
-	world.set_rule(salm_spikes, rb.HasAll("Wall Jump", "Scarbyttle Biomorph"))
+	world.set_rule(salm_spikes, wall_jump & 
+		rb.HasAny("Scarbyttle Biomorph", "Roltys Biomorph", "Spyrux Biomorph"))
 	
 	spike_maze = world.get_location("Dunes: Spike Maze Scargato")
 	world.set_rule(spike_maze, wall_jump)
@@ -140,8 +157,20 @@ def location_logic(world):
 	light_puzzle = world.get_location("Dunes: Light Puzzle Near Miratos")
 	world.set_rule(light_puzzle, wall_jump)
 	
-	klerek_10 = world.get_location("Klerek 10")
-	world.set_rule(klerek_10, wall_jump)
+	klerek_9 = world.get_location("Klerek 9")
+	world.set_rule(klerek_9, wall_jump)
+	
+	athenaeum_spikes = world.get_location("Athenaeum: Scargato Past Spikes")
+	world.set_rule(athenaeum_spikes, wall_jump & rb.HasAny("Scarbyttle Biomorph", "Roltys Biomorph"))
+	
+	# Forgotten Vault Arena has a biomorphable Roltys
+	
+	calybrex = world.get_location("Athenaeum: Calybrex Scargato")
+	world.set_rule(calybrex, arena_logic & rb.HasAny("Roltys Biomorph", "The Executioner"))
+	# This boss is hard without a good way to blow up the bombs safely
+	# Roltys has invincibility, and executioner has 360-degree aiming and lots of charges
+	# Fubirang is too slow to keep up with phase 2
+	# Shadow sting maybe, but it can only aim straight forward
 	
 	def biomorph_location_logic(monster, monster_plural, thresholds):
 		for n in thresholds:
@@ -153,5 +182,8 @@ def location_logic(world):
 	biomorph_location_logic("Toroth", "Toroths", (5, 10, 14))
 	biomorph_location_logic("Sorios", "Sorios", (3, 5, 8))
 	biomorph_location_logic("Klerek", "Klereks", (4, 7))
+	biomorph_location_logic("Skrasos", "Skrasos", (4, 7, 10))
+	biomorph_location_logic("Spyrux", "Spyruxes", (3, 6, 9))
+	biomorph_location_logic("Roltys", "Roltys", (8, 16, 23))
 	
 	world.set_completion_rule(rb.Has("Goal"))

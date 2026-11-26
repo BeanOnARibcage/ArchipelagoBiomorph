@@ -15,8 +15,12 @@ region_locations = {"Opening": [301],
 	"Dunes of Time (above gate)": list(range(113, 116)),
 	"Dunes of Time (past Ferrox Nook)": list(range(116, 123)) + [126, 127],
 	"Dunes of Time (past Miratos)": [123, 124, 125],
+	"Athenaeum Entrance": [201, 202, 203, 204],
+	"Athenaeum Post-Capsule": list(range(205, 217)) + [219, 220, 221],
+	"Athenaeum Passcode Room": [217, 218],
+	"Athenaeum Post-Roltaon": [222, 223],
 	"Goal Region": [],
-	"Biomorph Unlocks": list(range(2000, 20015))}
+	"Biomorph Unlocks": list(range(2000, 2024))}
 	
 location_name_to_id = {"Core's Lab: Starting Weapon": 301,
 	"Core's Lab: Item Left of Toroth": 302,
@@ -66,6 +70,7 @@ location_name_to_id = {"Core's Lab: Starting Weapon": 301,
 	"Dunes: Main Room Wall Jump Nook": 104,
 	"Dunes: Restless Sands Arena": 106,
 	"Dunes: Alma's Ring": 107,
+	"Dunes: Hidden Pool": 108,
 	"Dunes: Scargato Before Salm": 109,
 	"Dunes: Across Spikes Above Salm": 110,
 	"Dunes: Salm Kertar (return the ring)": 111,
@@ -82,6 +87,25 @@ location_name_to_id = {"Core's Lab: Starting Weapon": 301,
 	"Dunes: Light Puzzle Near Miratos": 125,
 	"Dunes: Laser Circuit Hidden Cave": 126,
 	"Dunes: Hidden Cave Under First Generator": 127,
+	"Athenaeum: Behind First Skrasos": 201,
+	"Athenaeum: Side Eye Room": 202,
+	"Athenaeum: Mezzanine Roltys Maze": 203,
+	"Athenaeum: Wall Jump Capsule": 204,
+	"Athenaeum: Hidden Item Past Capsule": 205,
+	"Athenaeum: Scargato Past Spikes": 206,
+	"Athenaeum: Basement Ceiling Nook": 208,
+	"Athenaeum: Will": 209,
+	"Athenaeum: Under Eye in Ceiling": 210,
+	"Athenaeum: Under Eye in X Room": 211,
+	"Athenaeum: Calybrex Scargato": 213,
+	"Athenaeum: Second Floor Roltys Maze": 214,
+	"Athenaeum: Forgotten Vault Arena": 215,
+	"Athenaeum: Second Room Top": 216,
+	"Athenauem: Passcode Door Item": 217,
+	"Athenaeum: Roof Roltys Maze Top": 219,
+	"Athenaeum: Roof Roltys Maze Center": 220,
+	"Athenaeum: Roof Roltys Maze Scargato": 221,
+	"Athenaeum: Roltaon Reward": 222,
 	"Biomorphs: 6 Fubirangs": 2000,
 	"Biomorphs: 6 Scarbyttles": 2003,
 	"Biomorphs: 12 Scarbyttles": 2004,
@@ -92,9 +116,18 @@ location_name_to_id = {"Core's Lab: Starting Weapon": 301,
 	"Biomorphs: 5 Sorios": 2010,
 	"Biomorphs: 8 Sorios": 2011,
 	"Biomorphs: 4 Klereks": 2012,
-	"Biomorphs: 7 Klereks": 2013}
+	"Biomorphs: 7 Klereks": 2013,
+	"Biomorphs: 4 Skrasos": 2015,
+	"Biomorphs: 7 Skrasos": 2016,
+	"Biomorphs: 10 Skrasos": 2017,
+	"Biomorphs: 3 Spyruxes": 2018,
+	"Biomorphs: 6 Spyruxes": 2019,
+	"Biomorphs: 9 Spyruxes": 2020,
+	"Biomorphs: 8 Roltys": 2021,
+	"Biomorphs: 16 Roltys": 2022,
+	"Biomorphs: 23 Roltys": 2023}
 
-categories = ("Core's Lab", "Blightmoor", "Mezzo", "Dunes", "Biomorphs")
+categories = ("Core's Lab", "Blightmoor", "Mezzo", "Dunes", "Athenaeum", "Biomorphs")
 def category_locations(category):
 	return {x for x in location_name_to_id if x.startswith(category)}	
 location_groups = {category: category_locations(category) for category in categories}
@@ -135,11 +168,21 @@ monster_locations = \
 		"Klerek": [2, 3]},
 	"Dunes of Time (past Ferrox Nook)":
 		{"Toroth": [8, 9, 10, 12, 13, 14],
-		"Klerek": [4, 5, 6, 7, 8, 9],
+		"Klerek": [4, 5, 6, 7, 8],
 		"Sorios": [5, 6, 7, 8]},
 	"Dunes of Time (past Miratos)":
 		{"Toroth": [11],
-		"Klerek": [10]}}
+		"Klerek": [9]},
+	"Athenaeum Entrance":
+		{"Skrasos": [1, 2, 3],
+		"Spyrux": [1],
+		"Roltys": [1, 2, 3, 4]},
+	"Athenaeum Post-Capsule":
+		{"Skrasos": [4, 5, 6, 7, 8, 9],
+		"Spyrux": [2, 3, 4, 5, 6, 7, 8, 9],
+		"Roltys": [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]},
+	"Athenaeum Passcode Room":
+		{"Skrasos": [10]}}
 	
 def create_events(world):
 	for region_name in monster_locations:
@@ -154,7 +197,7 @@ def create_events(world):
 	dunes_3.add_event("Generator 2", "Generator", None, BiomorphLocation, BiomorphItem)
 	dunes_4.add_event("Generator 3", "Generator", None, BiomorphLocation, BiomorphItem)
 	goal_region = world.get_region("Goal Region")
-	goal_region.add_event("Open the Athenaeum", "Goal", None, BiomorphLocation, BiomorphItem)
+	goal_region.add_event("Activate the Map", "Goal", None, BiomorphLocation, BiomorphItem)
 		
 class BiomorphLocation(Location):
-	game = "Biomorph"
+	game = "BIOMORPH"
