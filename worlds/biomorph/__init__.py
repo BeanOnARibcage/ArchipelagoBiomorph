@@ -3,7 +3,7 @@ from BaseClasses import Item, Location, Region, ItemClassification, Tutorial
 from .locations import location_name_to_id as lnid, create_regions_function, BiomorphLocation, \
 	location_groups
 from .items import item_name_to_id as inid, create_items_function, starting_weapons, \
-	place_starting_weapon, BiomorphItem, get_classification, chargeless_weapons, item_groups
+	place_locked_items, BiomorphItem, get_classification, chargeless_weapons, item_groups
 from .logic import connect_regions, location_logic
 from .options import BiomorphOptions
 
@@ -50,7 +50,7 @@ class BiomorphWorld(World):
 	
 	def create_regions(self):
 		create_regions_function(self)
-		place_starting_weapon(self)
+		place_locked_items(self)
 		
 	def set_rules(self):
 		connect_regions(self)

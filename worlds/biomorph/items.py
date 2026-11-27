@@ -91,16 +91,25 @@ item_groups["Chargeless Weapon"] = set(chargeless_weapons)
 
 def create_items_function(world):
 	items = []
+	option_quantity_modifications = {}
+	boyd_option = world.options.poking_the_monster_requirements
+	if boyd_option >= 1:
+		option_quantity_modifications["S.A.F.E. Kit"] = -1
+		option_quantity_modifications["Tracking Center Blueprint"] = -1
+		if boyd_option == 2:
+			option_quantity_modifications["Ferrosculating Fluxograph"] = -1
 	for item_name in item_name_to_info:
 		info = item_name_to_info[item_name]
 		item_id = info[0]
 		quantity = info[1]
 		classification = ItemClassification(info[2])
 		first_is_progression = len(info) > 3 and info[3] == True
+		if item_name in option_quantity_modifications:
+			quantity += option_quantity_modifications[item_name]
 		if item_name == world.starting_weapon:
 			quantity -= 1
 			first_is_progression = False
-		if first_is_progression:
+		if first_is_progression and quantity > 0:
 			items += [BiomorphItem(item_name, ItemClassification.progression, item_id, world.player)]
 			for _ in range(quantity - 1):
 				items += [BiomorphItem(item_name, classification, item_id, world.player)]
@@ -109,11 +118,21 @@ def create_items_function(world):
 				items += [BiomorphItem(item_name, classification, item_id, world.player)]
 	world.multiworld.itempool += items
 	
-def place_starting_weapon(world):
+def place_locked_items(world):
 	name = world.starting_weapon
 	item = BiomorphItem(name, ItemClassification.progression, item_name_to_id[name], world.player)
-	location = world.get_location("Core's Lab: Starting Weapon")
-	location.place_locked_item(item)
+	world.get_location("Core's Lab: Starting Weapon").place_locked_item(item)
+	del name, item
+	
+	boyd_option = world.options.poking_the_monster_requirements
+	if boyd_option >= 1:
+		safe_kit = world.create_item("S.A.F.E. Kit")
+		world.get_location("Blightmoor: Boyd (tracking center 1)").place_locked_item(safe_kit)
+		blueprint = world.create_item("Tracking Center Blueprint")
+		world.get_location("Blightmoor: Boyd (return the wrench)").place_locked_item(blueprint)
+		if boyd_option == 2:
+			wrench = world.create_item("Ferrosculating Fluxograph")
+			world.get_location("Mezzo: Abandoned Delivery Bay Arena").place_locked_item(wrench)
 	
 class BiomorphItem(Item):
 	game = "BIOMORPH"

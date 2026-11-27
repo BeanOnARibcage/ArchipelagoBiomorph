@@ -22,9 +22,15 @@ def connect_regions(world):
 	lab_revisit = world.get_region("Core's Lab Revisit")
 	blightmoor.connect(lab_revisit, "Boat Ride", wall_jump)
 	
+	boyd_option = world.options.poking_the_monster_requirements
+	if boyd_option == 0:
+		skyway_door_rule = rb.HasAll("Ferrosculating Fluxograph", "Tracking Center Blueprint", "S.A.F.E. Kit")
+	elif boyd_option == 1:
+		skyway_door_rule = rb.Has("Ferrosculating Fluxograph")
+	elif boyd_option == 2:
+		skyway_door_rule = rb.True_()
 	skyway = world.get_region("Mezzo Skyway")
-	blightmoor.connect(skyway, "Door to Mezzo Skyway",
-		rb.HasAll("Ferrosculating Fluxograph", "Tracking Center Blueprint", "S.A.F.E. Kit"))
+	blightmoor.connect(skyway, "Door to Mezzo Skyway", skyway_door_rule)
 	
 	skyway_lower_right = world.get_region("Mezzo Skyway Lower Right")
 	skyway.connect(skyway_lower_right, "Skyway Lower Right Wall Climb", wall_jump)
@@ -81,18 +87,22 @@ def location_logic(world):
 	harlo_roof_scargato = world.get_location("Blightmoor: Scargato on Harlo's Roof")
 	world.set_rule(harlo_roof_scargato, wall_jump)
 	
+	boyd_option = world.options.poking_the_monster_requirements
 	temp_rule = rb.True_()
 	
 	boyd_1 = world.get_location("Blightmoor: Boyd (return the wrench)")
-	temp_rule &= rb.Has("Ferrosculating Fluxograph")
+	if boyd_option <= 1:
+		temp_rule &= rb.Has("Ferrosculating Fluxograph")
 	world.set_rule(boyd_1, temp_rule)
 	
 	boyd_2 = world.get_location("Blightmoor: Boyd (tracking center 1)")
-	temp_rule &= rb.Has("Tracking Center Blueprint")
+	if boyd_option == 0:
+		temp_rule &= rb.Has("Tracking Center Blueprint")
 	world.set_rule(boyd_2, temp_rule)
 	
 	boyd_3 = world.get_location("Blightmoor: Boyd (upgrade the safe)")
-	temp_rule &= rb.Has("S.A.F.E. Kit")
+	if boyd_option == 0:
+		temp_rule &= rb.Has("S.A.F.E. Kit")
 	world.set_rule(boyd_3, temp_rule)
 	
 	boyd_4 = world.get_location("Blightmoor: Boyd (tracking center 2)")
