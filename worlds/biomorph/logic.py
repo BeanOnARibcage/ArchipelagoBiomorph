@@ -176,11 +176,8 @@ def location_logic(world):
 	# Forgotten Vault Arena has a biomorphable Roltys
 	
 	calybrex = world.get_location("Athenaeum: Calybrex Scargato")
-	world.set_rule(calybrex, arena_logic & rb.HasAny("Roltys Biomorph", "The Executioner"))
-	# This boss is hard without a good way to blow up the bombs safely
-	# Roltys has invincibility, and executioner has 360-degree aiming and lots of charges
-	# Fubirang is too slow to keep up with phase 2
-	# Shadow sting maybe, but it can only aim straight forward
+	world.set_rule(calybrex, arena_logic & rb.Has("Roltys Biomorph"))
+	# This boss is much harder without roltys than with roltys
 	
 	def biomorph_location_logic(monster, monster_plural, thresholds):
 		for n in thresholds:
