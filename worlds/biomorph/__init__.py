@@ -19,6 +19,7 @@ class BiomorphWebWorld(WebWorld):
 		["BeanOnARibcage"]
 	)
 	tutorials = [setup_en]
+	rich_text_options_doc = True
 
 class BiomorphWorld(World):
 	"""BIOMORPH is a Metroidvania where you can turn into the enemies you defeat."""
