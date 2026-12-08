@@ -12,7 +12,7 @@ class BiomorphWebWorld(WebWorld):
 	theme = "ocean"
 	setup_en = Tutorial(
 		"Setup Links",
-		"Links to instructions and downloads and instructions for setting up the Biomorph randomizer.",
+		"Links to downloads and instructions for setting up the Biomorph randomizer.",
 		"English",
 		"setup_en.md",
 		"links/en",
