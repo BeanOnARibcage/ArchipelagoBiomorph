@@ -1,6 +1,5 @@
 from worlds.AutoWorld import World
 from BaseClasses import Item, Location, Region, ItemClassification
-import copy
 
 def get_classification(item_name):
 	return ItemClassification(item_name_to_info[item_name][2])
@@ -8,20 +7,20 @@ def get_classification(item_name):
 # name: id, quantity, classification, first_is_progression (default False)
 # filler = 0, progression = 1, useful = 2, progression_deprioritized_skip_balancing = 25
 item_name_to_info = {"Wall Jump": (109, 1, 1),
-	"Fubirang Biomorph": (215, 1, 2, True),
-	"Klerek Biomorph": (224, 2, 2, True),
-	"Roltys Biomorph": (233, 3, 2, True),
-	"Scarbyttle Biomorph": (236, 2, 2, True),
-	"Skrasos Biomorph": (242, 3, 2, True),
-	"Sorios Biomorph": (245, 3, 2, True),
-	"Spyrux Biomorph": (251, 3, 2, True),
-	"Toroth Biomorph": (257, 3, 2, True),
+	"Fubirang Biomorph": (215, 1, 1),
+	"Klerek Biomorph": (224, 2, 1),
+	"Roltys Biomorph": (233, 3, 1),
+	"Scarbyttle Biomorph": (236, 2, 1),
+	"Skrasos Biomorph": (242, 3, 1),
+	"Sorios Biomorph": (245, 3, 1),
+	"Spyrux Biomorph": (251, 3, 1),
+	"Toroth Biomorph": (257, 3, 1),
 	"Tracking Center Blueprint": (300, 2, 1),
 	"Chip Imprinter Blueprint": (304, 1, 2),
 	"Athenaeum's Community Space": (307, 1, 0),
 	"Apartment Blueprint": (312, 1, 0),
 	"Laboratory Blueprint": (315, 1, 0),
-	"Restorer's Shop Blueprint": (316, 1, 2, True),
+	"Restorer's Shop Blueprint": (316, 1, 1),
 	"Salm & Alma's Shop Blueprint": (319, 1, 1),
 	"Ferrox Field": (400, 1, 2),
 	"Calamity Bringer": (403, 1, 2),
@@ -56,8 +55,8 @@ item_name_to_info = {"Wall Jump": (109, 1, 1),
 	"Sands of Sadness": (701, 1, 0),
 	"Athenaeum's Air": (702, 1, 0),
 	"Life is a Skyway": (703, 1, 0),
-	"Raw Materials": (801, 10, 2),
-	"Logic Block": (802, 9, 2),
+	"Raw Materials": (801, 10, 0),
+	"Logic Block": (802, 9, 0),
 	"S.A.F.E. Kit": (803, 1, 1),
 	"Vital Module": (804, 3, 2),
 	"Attack Module": (805, 1, 2),
@@ -69,7 +68,7 @@ item_name_to_info = {"Wall Jump": (109, 1, 1),
 	"Letter to Lucius": (828, 1, 0),
 	"Trading Guild Ring": (829, 1, 1),
 	"S.A.F.E. Scanner": (859, 1, 2),
-	"Letter-Tapper Relic": (1, 3, 0, True),
+	"Letter-Tapper Relic": (1, 3, 1),
 	"Memento Socket": (2, 5, 2)}
 
 item_name_to_id = {x: y[0] for x, y in item_name_to_info.items()}

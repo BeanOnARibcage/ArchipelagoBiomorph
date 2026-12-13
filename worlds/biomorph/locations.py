@@ -146,10 +146,8 @@ def create_regions_function(world):
 	create_events(world)
 		
 monster_locations = \
-	{"Opening":
-		{"Toroth": [1]},
-	"Core's Lab Revisit":
-		{"Toroth": [2, 3]},
+	{"Core's Lab Revisit":
+		{"Toroth": [1, 2, 3]},
 	"Mezzo Skyway":
 		{"Fubirang": [1, 2, 3, 4, 5, 8, 9, 10, 11, 12],
 		"Scarbyttle": [1, 2, 3, 4, 5, 8, 9, 12, 13, 14, 15, 16]},
