@@ -69,7 +69,8 @@ item_name_to_info = {"Wall Jump": (109, 1, 1),
 	"Trading Guild Ring": (829, 1, 1),
 	"S.A.F.E. Scanner": (859, 1, 2),
 	"Letter-Tapper Relic": (1, 3, 1),
-	"Memento Socket": (2, 5, 2)}
+	"Memento Socket": (2, 5, 2),
+	"13 Plaques": (3, 6, 0)}
 
 item_name_to_id = {x: y[0] for x, y in item_name_to_info.items()}
 	

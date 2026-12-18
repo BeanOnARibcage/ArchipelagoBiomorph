@@ -167,6 +167,9 @@ def location_logic(world):
 	light_puzzle = world.get_location("Dunes: Light Puzzle Near Miratos")
 	world.set_rule(light_puzzle, wall_jump)
 	
+	light_puzzle_chest = world.get_location("Dunes: Miratos Light Puzzle Chest")
+	world.set_rule(light_puzzle_chest, wall_jump)
+	
 	klerek_9 = world.get_location("Klerek 9")
 	world.set_rule(klerek_9, wall_jump)
 	
