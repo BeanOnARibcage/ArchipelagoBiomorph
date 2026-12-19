@@ -69,4 +69,4 @@ class BiomorphWorld(World):
 		return BiomorphItem(name, get_classification(name), self.item_name_to_id[name], self.player)
 		
 	def get_filler_item_name(self):
-		return "Laurentium"
+		return "13 Plaques"

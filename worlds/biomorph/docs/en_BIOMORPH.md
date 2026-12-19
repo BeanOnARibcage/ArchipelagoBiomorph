@@ -7,7 +7,8 @@ transform into the enemies you defeat.
 ## Randomization
 The following locations will contain randomized items:
 - Freestanding item pickups
-- Items (not money) from battle arena chests
+- Items (not plaques) from battle arena chests
+- Plaques from regular chests
 - Items from NPCs
 - Items sold in shops
 - Abilities from capsules, such as Wall Jump
